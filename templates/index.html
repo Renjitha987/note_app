@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes app</title>
+</head>
+<body>
+<h2>Add note</h2>
+<form  method='POST' action="/add">
+        <input name="title" placeholder="title"> <br><br>
+        <textarea name='content' placeholder = "content"></textarea><br><br>
+        <button>add</button>
+
+        
+</form>
+
+<h2>All Notes</h2>
+{% for note in notes %}
+    <p><b>{{ note[1] }}</b>: {{ note[2] }}</p>
+    <a href="/delete/{{ note[0] }}">Delete</a>
+    <hr>
+{% endfor %}
+
+    
+</body>
+</html>
